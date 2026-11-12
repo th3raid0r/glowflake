@@ -1,0 +1,18 @@
+seed = 42
+diameter_mm = 100.0
+# Independent physical ceiling, not a material's useful glow thickness.
+max_height_mm = 3.0
+brightness_floor = 0.18
+brightness_peak = 0.96
+max_footprint_change_fraction = 0.06
+max_footprint_displacement_mm = 0.60
+max_relief_removed_fraction = 0.15
+max_pixels = 16000000
+
+[backing]
+enabled = false
+thickness_mm = 0.44
+wrap_radius_mm = 2.0
+margin_mm = 0.0
+fill_holes = true
+min_relief_layers = 2

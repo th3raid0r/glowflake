@@ -1,0 +1,16 @@
+id = "ad5m-ruby-04"
+name = "Flashforge Adventurer 5M — user configured hardened/ruby nozzle"
+build_x_mm = 220.0
+build_y_mm = 220.0
+build_z_mm = 220.0
+nozzle_mm = 0.4
+# Starting slicer assumptions; match these to your actual slicing settings.
+extrusion_width_mm = 0.45
+first_layer_mm = 0.20
+layer_height_mm = 0.12
+min_structural_mm = 0.80
+min_branch_width_mm = 0.90
+min_gap_mm = 0.45
+raster_pitch_mm = 0.05
+contour_tolerance_mm = 0.05
+solid_fill = true

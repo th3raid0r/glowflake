@@ -1,0 +1,12 @@
+# Synthetic test fixture, not an estimate or measurement of a real filament.
+id = "illustrative-linear"
+name = "Synthetic linear comparison"
+glow_saturation_mm = 3.0
+model = "linear"
+calibration_status = "illustrative"
+
+[reference]
+description = "Arbitrary values for software validation only"
+
+[print_settings]
+solid_fill = true

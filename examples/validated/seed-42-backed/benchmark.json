@@ -1,0 +1,16 @@
+{
+  "seconds": 9.223205,
+  "peak_process_rss_mib": 269.0,
+  "dimensions_px": [
+    2067,
+    2067
+  ],
+  "solid_levels": 18,
+  "configuration_sha256": "e0c3025ca68f2d43fe2c8bee97f020e06bdc3f4f1595ab23201fe0abbece1175",
+  "warnings": [
+    "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+    "Synthetic illustrative material; values are not a calibration of any real filament.",
+    "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+  ],
+  "case": "seed-42-backed"
+}

@@ -1,0 +1,13 @@
+# Synthetic test fixture, not an estimate or measurement of a real filament.
+id = "illustrative-log"
+name = "Synthetic logarithmic comparison"
+glow_saturation_mm = 3.0
+model = "logarithmic"
+curvature = 8.0
+calibration_status = "illustrative"
+
+[reference]
+description = "Arbitrary values for software validation only"
+
+[print_settings]
+solid_fill = true

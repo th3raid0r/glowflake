@@ -1,0 +1,436 @@
+{
+  "backing": {
+    "actual_layer_count": 0,
+    "actual_thickness_mm": 0.0,
+    "backing_only_pixels": 0,
+    "enabled": false,
+    "first_layer_rule": "single global layer schedule measured from bed",
+    "footprint_rule": "polygon closing, union original, optional fill enclosed holes, separate outward margin; bounded raster feature checks"
+  },
+  "configuration": {
+    "design": {
+      "backing": {
+        "enabled": false,
+        "fill_holes": true,
+        "margin_mm": 0.0,
+        "min_relief_layers": 2,
+        "thickness_mm": 0.44,
+        "wrap_radius_mm": 2.0
+      },
+      "brightness_floor": 0.18,
+      "brightness_peak": 0.96,
+      "diameter_mm": 100.0,
+      "max_footprint_change_fraction": 0.06,
+      "max_footprint_displacement_mm": 0.6,
+      "max_height_mm": 3.0,
+      "max_levels": null,
+      "max_pixels": 16000000,
+      "max_relief_removed_fraction": 0.15,
+      "seed": 93
+    },
+    "material": {
+      "batch": "unspecified",
+      "calibration_status": "illustrative",
+      "color": "unspecified",
+      "curvature": 8.0,
+      "glow_saturation_mm": 3.0,
+      "id": "illustrative-log",
+      "manufacturer": "unspecified",
+      "model": "logarithmic",
+      "name": "Synthetic logarithmic comparison",
+      "print_settings": {
+        "solid_fill": true
+      },
+      "reference": {
+        "description": "Arbitrary values for software validation only"
+      },
+      "samples": []
+    },
+    "printer": {
+      "build_x_mm": 220.0,
+      "build_y_mm": 220.0,
+      "build_z_mm": 220.0,
+      "contour_tolerance_mm": 0.05,
+      "extrusion_width_mm": 0.45,
+      "first_layer_mm": 0.2,
+      "id": "ad5m-ruby-04",
+      "layer_height_mm": 0.12,
+      "min_branch_width_mm": 0.9,
+      "min_gap_mm": 0.45,
+      "min_structural_mm": 0.8,
+      "name": "Flashforge Adventurer 5M \u2014 user configured hardened/ruby nozzle",
+      "nozzle_mm": 0.4,
+      "raster_pitch_mm": 0.05,
+      "solid_fill": true
+    }
+  },
+  "configuration_sha256": "1b11b6f65f1b9cb6d0f6e4df107f2f3181febb57814514db9c7ddf95be7b3a3a",
+  "dependencies": {
+    "geos": "3.14.1",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "python": "3.12.14",
+    "scipy": "1.17.0",
+    "shapely": "2.2.0"
+  },
+  "generator": {
+    "name": "glowflake",
+    "version": "0.1.0"
+  },
+  "gif_sha256": "731b001a15441d6dacc8b239ab77c006bb00bbee8434ee62e675eb4be14dd605",
+  "grid": {
+    "cell_convention": "half-open cells; centers at origin + ((column+0.5)*pitch, -(row+0.5)*pitch)",
+    "column_axis": "+X",
+    "height": 2043,
+    "mm_per_pixel": 0.05,
+    "origin_location": "upper_left_cell_corner",
+    "origin_mm": [
+      -51.075,
+      51.075
+    ],
+    "row_axis": "-Y",
+    "sampling": "polygon membership at cell center; no antialiasing",
+    "width": 2043
+  },
+  "levels": [
+    {
+      "height_mm": 0.0,
+      "index": 0,
+      "layer_count": 0,
+      "material": false,
+      "predicted_brightness": 0.0
+    },
+    {
+      "height_mm": 0.8,
+      "index": 1,
+      "layer_count": 6,
+      "material": true,
+      "predicted_brightness": 0.5197909273309047
+    },
+    {
+      "height_mm": 0.9199999999999999,
+      "index": 2,
+      "layer_count": 7,
+      "material": true,
+      "predicted_brightness": 0.5640479179719203
+    },
+    {
+      "height_mm": 1.04,
+      "index": 3,
+      "layer_count": 8,
+      "material": true,
+      "predicted_brightness": 0.6043800883189023
+    },
+    {
+      "height_mm": 1.16,
+      "index": 4,
+      "layer_count": 9,
+      "material": true,
+      "predicted_brightness": 0.6414272116687808
+    },
+    {
+      "height_mm": 1.28,
+      "index": 5,
+      "layer_count": 10,
+      "material": true,
+      "predicted_brightness": 0.6756843506823628
+    },
+    {
+      "height_mm": 1.4,
+      "index": 6,
+      "layer_count": 11,
+      "material": true,
+      "predicted_brightness": 0.7075424569589709
+    },
+    {
+      "height_mm": 1.5199999999999998,
+      "index": 7,
+      "layer_count": 12,
+      "material": true,
+      "predicted_brightness": 0.73731566097361
+    },
+    {
+      "height_mm": 1.64,
+      "index": 8,
+      "layer_count": 13,
+      "material": true,
+      "predicted_brightness": 0.7652601676469765
+    },
+    {
+      "height_mm": 1.76,
+      "index": 9,
+      "layer_count": 14,
+      "material": true,
+      "predicted_brightness": 0.7915876773055806
+    },
+    {
+      "height_mm": 1.88,
+      "index": 10,
+      "layer_count": 15,
+      "material": true,
+      "predicted_brightness": 0.8164751316141194
+    },
+    {
+      "height_mm": 1.9999999999999998,
+      "index": 11,
+      "layer_count": 16,
+      "material": true,
+      "predicted_brightness": 0.8400719296231876
+    },
+    {
+      "height_mm": 2.12,
+      "index": 12,
+      "layer_count": 17,
+      "material": true,
+      "predicted_brightness": 0.8625053632490918
+    },
+    {
+      "height_mm": 2.24,
+      "index": 13,
+      "layer_count": 18,
+      "material": true,
+      "predicted_brightness": 0.8838847747111437
+    },
+    {
+      "height_mm": 2.3600000000000003,
+      "index": 14,
+      "layer_count": 19,
+      "material": true,
+      "predicted_brightness": 0.9043047803946105
+    },
+    {
+      "height_mm": 2.48,
+      "index": 15,
+      "layer_count": 20,
+      "material": true,
+      "predicted_brightness": 0.9238478019304825
+    },
+    {
+      "height_mm": 2.6,
+      "index": 16,
+      "layer_count": 21,
+      "material": true,
+      "predicted_brightness": 0.9425860758030306
+    },
+    {
+      "height_mm": 2.72,
+      "index": 17,
+      "layer_count": 22,
+      "material": true,
+      "predicted_brightness": 0.960583265324234
+    }
+  ],
+  "manufacturing": {
+    "backing": null,
+    "connected_components": 1,
+    "occupied_bounds": {
+      "bounds_mm": [
+        -43.425000000000004,
+        -49.975,
+        43.425000000000004,
+        49.975
+      ],
+      "depth_mm": 99.95,
+      "width_mm": 86.85000000000001
+    },
+    "relief": {
+      "changed_pixels": 5534,
+      "method": "nested disk openings; thinner raised features lowered; floor retained",
+      "removed_layer_pixels": 8308,
+      "removed_relief_fraction": 0.002796421334661757,
+      "thresholds": [
+        {
+          "layer_count": 7,
+          "removed_pixels": 308,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 8,
+          "removed_pixels": 346,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 9,
+          "removed_pixels": 348,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 10,
+          "removed_pixels": 372,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 11,
+          "removed_pixels": 372,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 12,
+          "removed_pixels": 388,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 13,
+          "removed_pixels": 384,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 14,
+          "removed_pixels": 366,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 15,
+          "removed_pixels": 364,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 16,
+          "removed_pixels": 430,
+          "retained_components": 1
+        },
+        {
+          "layer_count": 17,
+          "removed_pixels": 576,
+          "retained_components": 13
+        },
+        {
+          "layer_count": 18,
+          "removed_pixels": 686,
+          "retained_components": 13
+        },
+        {
+          "layer_count": 19,
+          "removed_pixels": 1056,
+          "retained_components": 13
+        },
+        {
+          "layer_count": 20,
+          "removed_pixels": 834,
+          "retained_components": 13
+        },
+        {
+          "layer_count": 21,
+          "removed_pixels": 810,
+          "retained_components": 19
+        },
+        {
+          "layer_count": 22,
+          "removed_pixels": 668,
+          "retained_components": 19
+        }
+      ],
+      "upper_feature_width_mm": 0.45
+    },
+    "snowflake": {
+      "changed_area_mm2": 7.170000000000002,
+      "changed_fraction": 0.005885696812735105,
+      "changed_pixels": 2868,
+      "connected_components": 1,
+      "max_displacement_mm": 0.21213203435596426,
+      "screen_width_mm": 0.9
+    }
+  },
+  "metadata_sha256": "aafed0cbda83e73986aa483a040a56c7365fefc712c22f0f5d82e8f4d621fb6e",
+  "palette": {
+    "dithering": false,
+    "maximum_height_mm": 3.0,
+    "mode": "height_scaled_grayscale",
+    "optimization": false,
+    "transparent_index": 0
+  },
+  "primitive": {
+    "analytic_symmetry_difference_mm2": 0.0,
+    "branch_pairs": 3,
+    "central_radius_mm": 6.738821430399247,
+    "minimum_ridge_width_mm": 0.55,
+    "rng": "numpy.PCG64",
+    "secondary_branches": false,
+    "side_lengths_mm": [
+      13.309741698878746,
+      10.94431418682485,
+      8.578886674770956
+    ],
+    "side_positions": [
+      0.25,
+      0.52,
+      0.79
+    ],
+    "side_width_mm": 2.081245695910861,
+    "terminal_plates": true,
+    "tip_width_mm": 1.0499421235356163,
+    "trunk_width_mm": 3.481671048613464
+  },
+  "print_settings": {
+    "extrusion_width_mm": 0.45,
+    "first_layer_mm": 0.2,
+    "layer_height_mm": 0.12,
+    "orientation": "flat back on bed at Z=0",
+    "solid_fill": true,
+    "units": "mm"
+  },
+  "quantization": {
+    "actual_backing_thickness_mm": 0.0,
+    "at_or_above_glow_saturation_pixels": 0,
+    "available_layers": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "backing_layers": 0,
+    "lower_clipped_area_mm2": 325.83500000000004,
+    "lower_clipped_fraction": 0.2680716014899494,
+    "lower_clipped_pixels": 130334,
+    "maximum_absolute_brightness_error": 0.33979092017834733,
+    "mean_absolute_brightness_error": 0.050600563585536835,
+    "mean_absolute_brightness_error_before_feature_checks": 0.050352728898183326,
+    "mean_signed_brightness_error": 0.04493956049116124,
+    "minimum_snowflake_height_mm": 0.8,
+    "minimum_snowflake_layers": 6,
+    "upper_clipped_area_mm2": 0.0,
+    "upper_clipped_fraction": 0.0,
+    "upper_clipped_pixels": 0
+  },
+  "schema": "glowflake.relief/1",
+  "statistics": {
+    "occupied_area_mm2": 1215.4775000000002,
+    "occupied_pixels": 486191,
+    "snowflake_pixels": 486191,
+    "volume_mm3": 1861.1716000000006
+  },
+  "symmetry": {
+    "mismatch_pixels": 5941,
+    "raster_boundary_displacement_mm": 0.07071067811865477,
+    "rotation_deg": 60,
+    "tolerance_mm": 0.125
+  },
+  "timings_seconds_before_serialization": {
+    "analytic_geometry": 0.007635,
+    "footprint_feature_checks": 1.352912,
+    "material_quantization": 0.024795,
+    "raster_and_brightness": 0.553158,
+    "upper_feature_checks": 4.615882,
+    "validation_and_statistics": 0.271356
+  },
+  "warnings": [
+    "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+    "Synthetic illustrative material; values are not a calibration of any real filament.",
+    "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+  ]
+}

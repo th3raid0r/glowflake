@@ -1,0 +1,421 @@
+{
+  "schema": "glowflake.mesh-examples/1",
+  "created_utc": "2026-11-07T21:52:59.506413+00:00",
+  "archives": "examples/validated",
+  "timeout_seconds_per_worker": 180.0,
+  "measurement": "One process per export, separate fresh preview; RSS from cli.peak_memory_mib. Elapsed includes subprocess startup/source/report checks; mesh seconds/stages are exporter timings.",
+  "dependencies": {
+    "glowflake": "0.2.0",
+    "python": "3.14.8",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "geos": "3.14.1"
+  },
+  "cases": [
+    {
+      "case": "seed-7-log",
+      "source_sha256": {
+        "gif": "3008ce14d35d9483beac5734ad48d832d17240b9f0a2132e0fc0f484e3c9f94b",
+        "json": "42d10e1d84086406e959ce278b7e8743e2be2ab2b1c13ddb3c81ab8bd99c60f2"
+      },
+      "source_unchanged": true,
+      "outcome": "exported",
+      "artifact": "seed-7-log/relief.stl",
+      "elapsed_seconds": 58.123083,
+      "peak_rss_mib": 657.84,
+      "returncode": 0,
+      "timed_out": false,
+      "diagonal_contacts": 0,
+      "stl_sha256": "44f35bb0a5c3cc3f5d1cb0411cf6adc7c2c170e7f4b8041bfa6d129d06ab3df7",
+      "stl_bytes": 45785884,
+      "mesh": {
+        "counts": {
+          "vertices": 457860,
+          "triangles": 915716,
+          "edges": 1373574
+        },
+        "contours": {
+          "segments": 242060,
+          "terrace_polygons": 89629
+        },
+        "volume_mm3": 1996.1887698283463,
+        "volume_error_mm3": 3.017165408891742e-05,
+        "volume_error_bound_mm3": 0.24382760875010623,
+        "precision_mm": {
+          "xy": 2.1579186558160846e-06,
+          "xy_strict_limit": 0.00625,
+          "z": 1.1444091807533141e-07,
+          "z_limit": 3.24249267578125e-07
+        },
+        "symmetry_mm": {
+          "bound": 0.09469378356767245,
+          "tolerance": 0.125
+        },
+        "checks": {
+          "closed_single_shell_vertex_manifold": true,
+          "exact_caps_bottom_walls": true,
+          "serialized_unsnapped": true,
+          "no_relief_self_intersections": true,
+          "bed_and_layers": true,
+          "final_footprint_symmetry": true
+        },
+        "seconds": 57.705531,
+        "stage_seconds": {
+          "read_intermediate": 0.032384,
+          "extract_contours": 3.675859,
+          "triangulate": 5.404899,
+          "validate_before_serialization": 22.500932,
+          "serialize_and_validate_readback": 26.064955
+        }
+      }
+    },
+    {
+      "case": "seed-42-log",
+      "source_sha256": {
+        "gif": "dba4c51f8e4dc7f6359955a4bf38deb01f4ae0697ddcc2960bea49aef220326c",
+        "json": "3c2d3cbc849893d42f66c0bbb9c09e5e652eade4e2a7e52af055095b0228f0ba"
+      },
+      "source_unchanged": true,
+      "outcome": "exported",
+      "artifact": "seed-42-log/relief.stl",
+      "elapsed_seconds": 50.79574,
+      "peak_rss_mib": 611.57,
+      "returncode": 0,
+      "timed_out": false,
+      "diagonal_contacts": 0,
+      "stl_sha256": "f7036eb8446ee539a741b8dea0185a2ab6fd22449f1ddc2508253310d8963d83",
+      "stl_bytes": 41915484,
+      "mesh": {
+        "counts": {
+          "vertices": 419156,
+          "triangles": 838308,
+          "edges": 1257462
+        },
+        "contours": {
+          "segments": 221586,
+          "terrace_polygons": 79127
+        },
+        "volume_mm3": 1939.8679639044205,
+        "volume_error_mm3": 3.6095579616812756e-05,
+        "volume_error_bound_mm3": 0.23694895745102737,
+        "precision_mm": {
+          "xy": 2.1579186558160846e-06,
+          "xy_strict_limit": 0.00625,
+          "z": 1.1444091807533141e-07,
+          "z_limit": 3.24249267578125e-07
+        },
+        "symmetry_mm": {
+          "bound": 0.0962664894258829,
+          "tolerance": 0.125
+        },
+        "checks": {
+          "closed_single_shell_vertex_manifold": true,
+          "exact_caps_bottom_walls": true,
+          "serialized_unsnapped": true,
+          "no_relief_self_intersections": true,
+          "bed_and_layers": true,
+          "final_footprint_symmetry": true
+        },
+        "seconds": 50.40442,
+        "stage_seconds": {
+          "read_intermediate": 0.032478,
+          "extract_contours": 3.04429,
+          "triangulate": 4.855172,
+          "validate_before_serialization": 19.760218,
+          "serialize_and_validate_readback": 22.689763
+        }
+      }
+    },
+    {
+      "case": "seed-93-log",
+      "source_sha256": {
+        "gif": "731b001a15441d6dacc8b239ab77c006bb00bbee8434ee62e675eb4be14dd605",
+        "json": "410ba6824bc7dd6934cb7fd31a1bd079b33c38e3199c818f42b93a7611fec4ac"
+      },
+      "source_unchanged": true,
+      "outcome": "expected_rejection",
+      "elapsed_seconds": 0.398756,
+      "peak_rss_mib": 117.19,
+      "returncode": 2,
+      "timed_out": false,
+      "diagonal_contacts": 4,
+      "error": {
+        "type": "ValueError",
+        "message": "Nonmanifold diagonal terrace contact at grid corner (813, 660); generate and inspect a fresh preview with another seed or pitch. The saved relief will not be repaired or changed during export"
+      },
+      "no_stl_or_sidecar": true
+    },
+    {
+      "case": "seed-42-linear",
+      "source_sha256": {
+        "gif": "76c95b1b4883f5acdd5febcdf2da81231486d5bd1293c90a4392dc5fdab4e1f6",
+        "json": "103bf55c61c49b2cc54937d5d8ac710f69e05f1acf32263232ddb2c7e39f2ec1"
+      },
+      "source_unchanged": true,
+      "outcome": "exported",
+      "artifact": "seed-42-linear/relief.stl",
+      "elapsed_seconds": 69.176553,
+      "peak_rss_mib": 762.8,
+      "returncode": 0,
+      "timed_out": false,
+      "diagonal_contacts": 0,
+      "stl_sha256": "17b362931dbf8ef9357f8f87d409813d7b1537bbf54702ca29fe259c34464793",
+      "stl_bytes": 52695084,
+      "mesh": {
+        "counts": {
+          "vertices": 526952,
+          "triangles": 1053900,
+          "edges": 1580850
+        },
+        "contours": {
+          "segments": 285590,
+          "terrace_polygons": 104855
+        },
+        "volume_mm3": 2536.9630554412197,
+        "volume_error_mm3": 4.455878070075414e-05,
+        "volume_error_bound_mm3": 0.30983877748224065,
+        "precision_mm": {
+          "xy": 2.1579186558160846e-06,
+          "xy_strict_limit": 0.00625,
+          "z": 1.1444091807533141e-07,
+          "z_limit": 3.3855438232421873e-07
+        },
+        "symmetry_mm": {
+          "bound": 0.0962664894258829,
+          "tolerance": 0.125
+        },
+        "checks": {
+          "closed_single_shell_vertex_manifold": true,
+          "exact_caps_bottom_walls": true,
+          "serialized_unsnapped": true,
+          "no_relief_self_intersections": true,
+          "bed_and_layers": true,
+          "final_footprint_symmetry": true
+        },
+        "seconds": 68.764263,
+        "stage_seconds": {
+          "read_intermediate": 0.033091,
+          "extract_contours": 3.037805,
+          "triangulate": 6.221912,
+          "validate_before_serialization": 27.652632,
+          "serialize_and_validate_readback": 31.788474
+        }
+      }
+    },
+    {
+      "case": "seed-42-backed",
+      "source_sha256": {
+        "gif": "a22c6d9f5c6a52532b6991c1b15f87809c644e467ccd5dc2ae5401860fa6f60a",
+        "json": "54a4984a5fe6a4b791af70ca75fb67ca51bb1bdcbf22ffa829ca8c00598572b6"
+      },
+      "source_unchanged": true,
+      "outcome": "exported",
+      "artifact": "seed-42-backed/relief.stl",
+      "elapsed_seconds": 76.842261,
+      "peak_rss_mib": 611.93,
+      "returncode": 0,
+      "timed_out": false,
+      "diagonal_contacts": 0,
+      "stl_sha256": "dd11b69806d779055ad180f39e4d6bd503c379bd1854cce653ab1d8a7eea019c",
+      "stl_bytes": 43818284,
+      "mesh": {
+        "counts": {
+          "vertices": 438184,
+          "triangles": 876364,
+          "edges": 1314546
+        },
+        "contours": {
+          "segments": 231180,
+          "terrace_polygons": 79250
+        },
+        "volume_mm3": 2663.549158136298,
+        "volume_error_mm3": 4.1863702335831476e-05,
+        "volume_error_bound_mm3": 0.3254787546934108,
+        "precision_mm": {
+          "xy": 2.1579186558160846e-06,
+          "xy_strict_limit": 0.00625,
+          "z": 1.1444091807533141e-07,
+          "z_limit": 3.24249267578125e-07
+        },
+        "symmetry_mm": {
+          "bound": 0.06798544520272252,
+          "tolerance": 0.125
+        },
+        "checks": {
+          "closed_single_shell_vertex_manifold": true,
+          "exact_caps_bottom_walls": true,
+          "serialized_unsnapped": true,
+          "no_relief_self_intersections": true,
+          "bed_and_layers": true,
+          "final_footprint_symmetry": true
+        },
+        "seconds": 76.432458,
+        "stage_seconds": {
+          "read_intermediate": 0.034915,
+          "extract_contours": 28.893672,
+          "triangulate": 5.28306,
+          "validate_before_serialization": 19.751256,
+          "serialize_and_validate_readback": 22.44463
+        }
+      }
+    },
+    {
+      "case": "seed-42-draft",
+      "source_sha256": {
+        "gif": "828a1f39bf0cda1e83a3cc1008dd4e77c3e1f4450ed8ac9ce65f64c7247e29bd",
+        "json": "149e58acbe67f975ab2ae3c34e1678041bc95b35e8be99bd5ab2b053350348f5"
+      },
+      "source_unchanged": true,
+      "outcome": "exported",
+      "artifact": "seed-42-draft/relief.stl",
+      "elapsed_seconds": 12.866275,
+      "peak_rss_mib": 257.89,
+      "returncode": 0,
+      "timed_out": false,
+      "diagonal_contacts": 0,
+      "stl_sha256": "fc391fd15c8a4f1c1cd2cd9c09a831be36160fd6091b7c09f3e66ea4436837b6",
+      "stl_bytes": 14406684,
+      "mesh": {
+        "counts": {
+          "vertices": 144068,
+          "triangles": 288132,
+          "edges": 432198
+        },
+        "contours": {
+          "segments": 72860,
+          "terrace_polygons": 23599
+        },
+        "volume_mm3": 2019.9023868763481,
+        "volume_error_mm3": 1.3123652252033935e-05,
+        "volume_error_bound_mm3": 0.12343035739673622,
+        "precision_mm": {
+          "xy": 2.1579186558160846e-06,
+          "xy_strict_limit": 0.0125,
+          "z": 1.1444091807533141e-07,
+          "z_limit": 3.24249267578125e-07
+        },
+        "symmetry_mm": {
+          "bound": 0.21829560179180874,
+          "tolerance": 0.25
+        },
+        "checks": {
+          "closed_single_shell_vertex_manifold": true,
+          "exact_caps_bottom_walls": true,
+          "serialized_unsnapped": true,
+          "no_relief_self_intersections": true,
+          "bed_and_layers": true,
+          "final_footprint_symmetry": true
+        },
+        "seconds": 12.529811,
+        "stage_seconds": {
+          "read_intermediate": 0.009349,
+          "extract_contours": 0.700079,
+          "triangulate": 1.594414,
+          "validate_before_serialization": 4.646463,
+          "serialize_and_validate_readback": 5.571788
+        }
+      }
+    },
+    {
+      "case": "seed-93-log-fresh",
+      "source_sha256": {
+        "gif": "d5ca4d12497b1c0b9fd57101c3a74021ea18dee1a9f99dda9c3cfd547e82542b",
+        "json": "1c2059b252eee45295ae50fa268302453623666daf5c74c092918b6f204d3f8b"
+      },
+      "source_unchanged": true,
+      "outcome": "exported",
+      "artifact": "seed-93-log-fresh/relief.stl",
+      "elapsed_seconds": 49.822685,
+      "peak_rss_mib": 597.37,
+      "returncode": 0,
+      "timed_out": false,
+      "diagonal_contacts": 0,
+      "stl_sha256": "f554189fc20fe37ea89a8235e404646bc3cae38514f70ac275be518da5219a4c",
+      "stl_bytes": 40395484,
+      "mesh": {
+        "counts": {
+          "vertices": 403944,
+          "triangles": 807908,
+          "edges": 1211862
+        },
+        "contours": {
+          "segments": 216568,
+          "terrace_polygons": 78157
+        },
+        "volume_mm3": 1861.1703964746655,
+        "volume_error_mm3": 3.525334932419355e-06,
+        "volume_error_bound_mm3": 0.22733975869098713,
+        "precision_mm": {
+          "xy": 2.1579186558160846e-06,
+          "xy_strict_limit": 0.00625,
+          "z": 1.1444091807533141e-07,
+          "z_limit": 3.24249267578125e-07
+        },
+        "symmetry_mm": {
+          "bound": 0.10476004311234188,
+          "tolerance": 0.125
+        },
+        "checks": {
+          "closed_single_shell_vertex_manifold": true,
+          "exact_caps_bottom_walls": true,
+          "serialized_unsnapped": true,
+          "no_relief_self_intersections": true,
+          "bed_and_layers": true,
+          "final_footprint_symmetry": true
+        },
+        "seconds": 49.438231,
+        "stage_seconds": {
+          "read_intermediate": 0.03309,
+          "extract_contours": 3.936079,
+          "triangulate": 4.81533,
+          "validate_before_serialization": 18.883055,
+          "serialize_and_validate_readback": 21.747651
+        }
+      },
+      "preview_process": {
+        "elapsed_seconds": 9.29137,
+        "peak_rss_mib": 371.77,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "preview": {
+        "seconds": 8.947234,
+        "stage_seconds": {
+          "analytic_geometry": 0.005449,
+          "footprint_feature_checks": 1.148202,
+          "material_quantization": 0.019741,
+          "raster_and_brightness": 0.455667,
+          "upper_feature_checks": 7.037608,
+          "validation_and_statistics": 0.207787
+        },
+        "configuration_sha256": "1b11b6f65f1b9cb6d0f6e4df107f2f3181febb57814514db9c7ddf95be7b3a3a",
+        "configuration_matches_archive": true,
+        "diagonal_contacts": 0,
+        "pre_preview_correction": {
+          "changed_pixels": 5538,
+          "method": "alternating nested disk openings and diagonal-contact lowering until both stable; floors retained",
+          "removed_layer_pixels": 8312,
+          "removed_relief_fraction": 0.0027977677098830673,
+          "screening_passes": 2,
+          "topology": {
+            "changed_pixels": 4,
+            "corrected_corners": 4,
+            "method": "monotone diagonal-contact lowering; smallest safe highs; both on ties; floors retained",
+            "passes": 1,
+            "removed_layer_pixels": 4
+          },
+          "upper_feature_width_mm": 0.45,
+          "width_opening": {
+            "changed_pixels": 5534,
+            "correction_passes": 1,
+            "removed_layer_pixels": 8308
+          }
+        }
+      }
+    }
+  ],
+  "all_archived_sources_unchanged": true,
+  "passed": true
+}

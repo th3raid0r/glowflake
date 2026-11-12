@@ -1,0 +1,122 @@
+[
+  {
+    "seconds": 6.862274,
+    "peak_process_rss_mib": 263.13,
+    "dimensions_px": [
+      2043,
+      2043
+    ],
+    "solid_levels": 17,
+    "configuration_sha256": "b5f846b8bc253efc250e62c82a545a4d904fd27177b54d86f236c0d55fdc8e81",
+    "warnings": [
+      "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+      "Synthetic illustrative material; values are not a calibration of any real filament.",
+      "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+    ],
+    "case": "seed-7-log",
+    "pitch_mm": 0.05,
+    "lower_clipped_fraction": 0.26520302666621853,
+    "removed_relief_fraction": 0.004915158041795215,
+    "mean_absolute_brightness_error": 0.05014468946872551
+  },
+  {
+    "seconds": 7.024345,
+    "peak_process_rss_mib": 263.46,
+    "dimensions_px": [
+      2043,
+      2043
+    ],
+    "solid_levels": 17,
+    "configuration_sha256": "e2cffdf11bf89ca9c2a5b9521139361a06f24a49f8058e657a752b36f84dfd19",
+    "warnings": [
+      "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+      "Synthetic illustrative material; values are not a calibration of any real filament.",
+      "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+    ],
+    "case": "seed-42-log",
+    "pitch_mm": 0.05,
+    "lower_clipped_fraction": 0.23788137908701767,
+    "removed_relief_fraction": 0.005662744183509773,
+    "mean_absolute_brightness_error": 0.0459791836308904
+  },
+  {
+    "seconds": 6.916413,
+    "peak_process_rss_mib": 263.34,
+    "dimensions_px": [
+      2043,
+      2043
+    ],
+    "solid_levels": 17,
+    "configuration_sha256": "1b11b6f65f1b9cb6d0f6e4df107f2f3181febb57814514db9c7ddf95be7b3a3a",
+    "warnings": [
+      "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+      "Synthetic illustrative material; values are not a calibration of any real filament.",
+      "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+    ],
+    "case": "seed-93-log",
+    "pitch_mm": 0.05,
+    "lower_clipped_fraction": 0.2680716014899494,
+    "removed_relief_fraction": 0.002796421334661757,
+    "mean_absolute_brightness_error": 0.050600563585536835
+  },
+  {
+    "seconds": 7.837343,
+    "peak_process_rss_mib": 265.01,
+    "dimensions_px": [
+      2043,
+      2043
+    ],
+    "solid_levels": 18,
+    "configuration_sha256": "4294b7fa0ceb29fe5d4491ba0e1127ef8e68ae48cb9b21a7b0806e24d4954a36",
+    "warnings": [
+      "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+      "Synthetic illustrative material; values are not a calibration of any real filament.",
+      "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+    ],
+    "case": "seed-42-linear",
+    "pitch_mm": 0.05,
+    "lower_clipped_fraction": 0.06037705299588136,
+    "removed_relief_fraction": 0.0023814948343939333,
+    "mean_absolute_brightness_error": 0.012578343002214646
+  },
+  {
+    "seconds": 9.223205,
+    "peak_process_rss_mib": 269.0,
+    "dimensions_px": [
+      2067,
+      2067
+    ],
+    "solid_levels": 18,
+    "configuration_sha256": "e0c3025ca68f2d43fe2c8bee97f020e06bdc3f4f1595ab23201fe0abbece1175",
+    "warnings": [
+      "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+      "Synthetic illustrative material; values are not a calibration of any real filament.",
+      "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+    ],
+    "case": "seed-42-backed",
+    "pitch_mm": 0.05,
+    "lower_clipped_fraction": 0.23995063505112368,
+    "removed_relief_fraction": 0.006699788325709516,
+    "mean_absolute_brightness_error": 0.046600722290571606
+  },
+  {
+    "seconds": 1.779953,
+    "peak_process_rss_mib": 104.82,
+    "dimensions_px": [
+      1025,
+      1025
+    ],
+    "solid_levels": 17,
+    "configuration_sha256": "85962fd246563e7ded063a6b08a79b474acbd2ef6d4318112f206e8bebfa6367",
+    "warnings": [
+      "Raster feature checks require confirmation in a slicer and a representative solid-fill print.",
+      "Synthetic illustrative material; values are not a calibration of any real filament.",
+      "Some requested brightness lies below the structural/backing glow floor; see clipping report."
+    ],
+    "case": "seed-42-draft",
+    "pitch_mm": 0.1,
+    "lower_clipped_fraction": 0.22396244940967983,
+    "removed_relief_fraction": 0.004925437927514637,
+    "mean_absolute_brightness_error": 0.043828694334664686
+  }
+]
