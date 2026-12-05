@@ -7,7 +7,7 @@ brightness_peak = 0.96
 max_footprint_change_fraction = 0.06
 max_footprint_displacement_mm = 0.60
 max_relief_removed_fraction = 0.15
-max_pixels = 16000000
+
 
 [backing]
 enabled = false

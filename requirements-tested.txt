@@ -1,6 +1,4 @@
-# Dependency stack used to generate the shipped v0.1 preview examples.
-# For the v0.2 STL validation stack, see requirements-mesh-tested.txt.
-numpy==2.3.5
-Pillow==13.0.0
-scipy==1.17.0
+# Runtime stack used to validate the SVG preview and STL export.
+numpy==2.5.4
+scipy==1.18.1
 shapely==2.2.0

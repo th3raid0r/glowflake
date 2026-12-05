@@ -2,7 +2,7 @@ from dataclasses import replace
 import unittest
 import numpy as np
 from glowflake.profiles import Backing, Design, Material, Printer, from_dict
-from glowflake.quantize import height, layers_at_least, legal_layers, nearest_indices, quantize
+from glowflake.quantize import height, layers_at_least, legal_layers, nearest_indices
 from glowflake.response import forward, inverse
 
 
@@ -34,7 +34,7 @@ class ResponseTests(unittest.TestCase):
         for data in ({'raster_pitch_m': .1}, {'layer_height_mm': float('nan')}, {'first_layer_mm': 0}, {'solid_fill': False}, {'raster_pitch_mm': .2}):
             with self.assertRaises(ValueError):
                 from_dict(Printer, data)
-        for data in ({'seed': True}, {'max_levels': 256}, {'max_height_mm': -1}, {'brightness_peak': 2}):
+        for data in ({'seed': True}, {'max_levels': 0}, {'max_height_mm': -1}, {'brightness_peak': 2}):
             with self.assertRaises(ValueError):
                 from_dict(Design, data)
         with self.assertRaises(ValueError):
@@ -64,29 +64,21 @@ class LayerTests(unittest.TestCase):
         self.assertLess(float(inverse(m,target)), 1.1)
         self.assertEqual(int(nearest_indices(values, target)), 0)
 
-    def test_clipping_preserves_solid_and_counts_backing_glow(self):
-        snow = np.array([[False,True,True,False]])
-        footprint = np.array([[False,True,True,True]])
-        d = replace(self.d, max_height_mm=1.4, backing=Backing(enabled=True))
-        layers, report = quantize(np.array([[0,0,1,0.]]), snow, footprint, self.p,self.m,d)
-        np.testing.assert_array_equal(layers, [[0,6,11,3]])
-        self.assertEqual(report['lower_clipped_pixels'],1)
-        self.assertEqual(report['upper_clipped_pixels'],1)
-        self.assertGreater(float(forward(self.m,height(self.p,layers[0,3]))),0)
-
-    def test_capacity_requires_explicit_reduction(self):
+    def test_large_schedule_and_explicit_budget(self):
         p = replace(self.p, layer_height_mm=.001)
-        with self.assertRaisesRegex(ValueError,'capacity'):
-            legal_layers(p,self.m,self.d)
-        legal, _ = legal_layers(p,self.m,replace(self.d,max_levels=20))
-        self.assertLessEqual(len(legal),20)
-        self.assertEqual(legal[0],layers_at_least(p,p.min_structural_mm))
+        legal, _ = legal_layers(p, self.m, self.d)
+        self.assertGreater(len(legal), 255)
+        np.testing.assert_array_equal(np.diff(legal), 1)
+        for backing in (Backing(), Backing(enabled=True)):
+            d = replace(self.d, max_levels=20, backing=backing)
+            reduced, base = legal_layers(p, self.m, d)
+            self.assertEqual(len(reduced) + bool(base), d.max_levels)
+            self.assertEqual(reduced[0], legal[0])
+            self.assertEqual(reduced[-1], legal[-1])
 
-    def test_impossible_range_and_empty_mask(self):
+    def test_impossible_range_and_budget(self):
         with self.assertRaises(ValueError):
             legal_layers(self.p,self.m,replace(self.d,max_height_mm=.5))
-        with self.assertRaises(ValueError):
-            quantize(np.zeros((2,2)),np.zeros((2,2),bool),np.zeros((2,2),bool),self.p,self.m,self.d)
         with self.assertRaises(ValueError):
             legal_layers(self.p,self.m,replace(self.d,max_levels=1,backing=Backing(enabled=True)))
 

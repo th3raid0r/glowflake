@@ -2,7 +2,6 @@
 from dataclasses import dataclass
 import math
 import numpy as np
-import shapely
 from shapely import affinity
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
@@ -36,12 +35,19 @@ def snowflake(printer, design):
     tip = (printer.min_branch_width_mm + 2 * printer.raster_pitch_mm) * 1.05
     trunk = max(tip * 1.9, radius * rng.uniform(0.045, 0.070))
     side_width = max(tip * 1.2, trunk * rng.uniform(0.50, 0.68))
+    # Draw seeded choices even when overridden, keeping unrelated choices stable.
     count = int(rng.integers(3, 6))
+    if design.branch_pairs is not None:
+        count = design.branch_pairs
     central_radius = radius * rng.uniform(0.10, 0.18)
     positions = np.linspace(0.25, 0.79, count)
     lengths = radius * rng.uniform(0.19, 0.31) * (1.15 - positions * 0.65)
     secondary = bool(rng.integers(0, 2))
     terminal = bool(rng.integers(0, 2))
+    if design.secondary_branches is not None:
+        secondary = design.secondary_branches
+    if design.terminal_plates is not None:
+        terminal = design.terminal_plates
     motif = []
 
     def branch(start, end, w0, w1):
@@ -103,69 +109,3 @@ def snowflake(printer, design):
         'analytic_symmetry_difference_mm2': symmetry_error,
         'rng': 'numpy.PCG64',
     })
-
-
-@dataclass
-class Grid:
-    x: np.ndarray
-    y: np.ndarray
-    pitch: float
-
-    @property
-    def shape(self):
-        return (len(self.y), len(self.x))
-
-    def metadata(self):
-        return {'width': len(self.x), 'height': len(self.y), 'mm_per_pixel': self.pitch,
-                'origin_mm': [float(self.x[0]-self.pitch/2), float(self.y[0]+self.pitch/2)],
-                'origin_location': 'upper_left_cell_corner', 'column_axis': '+X', 'row_axis': '-Y',
-                'cell_convention': 'half-open cells; centers at origin + ((column+0.5)*pitch, -(row+0.5)*pitch)',
-                'sampling': 'polygon membership at cell center; no antialiasing'}
-
-
-def make_grid(polygon, printer, design):
-    bounds = polygon.bounds
-    padding = printer.min_branch_width_mm + printer.raster_pitch_mm*3
-    half = math.ceil((max(abs(v) for v in bounds) + padding) / printer.raster_pitch_mm)
-    size = half*2+1
-    if size*size > design.max_pixels:
-        raise ValueError(f"Requested raster needs {size*size:,} pixels, above max_pixels={design.max_pixels:,}; use coarser pitch or explicitly raise the guard")
-    x = np.arange(-half, half+1, dtype=np.float64)*printer.raster_pitch_mm
-    return Grid(x, -x, printer.raster_pitch_mm)
-
-
-def mask_for(polygon, grid):
-    shapely.prepare(polygon)
-    return shapely.intersects_xy(polygon, grid.x[None, :], grid.y[:, None])
-
-
-def brightness_field(primitive, grid, design):
-    field = np.zeros(grid.shape, dtype=np.float32)
-    for facet in primitive.facets:
-        xmin, ymin, xmax, ymax = facet.polygon.bounds
-        cols = np.flatnonzero((grid.x >= xmin-1e-10) & (grid.x <= xmax+1e-10))
-        rows = np.flatnonzero((grid.y >= ymin-1e-10) & (grid.y <= ymax+1e-10))
-        if not len(cols) or not len(rows):
-            continue
-        cs, rs = slice(cols[0], cols[-1]+1), slice(rows[0], rows[-1]+1)
-        x, y = grid.x[cs][None, :], grid.y[rs][:, None]
-        inside = shapely.intersects_xy(facet.polygon, x, y)
-        if facet.kind == 'branch':
-            a, b, w0, w1 = facet.data
-            dx, dy = b[0]-a[0], b[1]-a[1]
-            length = math.hypot(dx, dy)
-            u = np.clip(((x-a[0])*dx + (y-a[1])*dy)/(length*length), 0, 1)
-            v = np.abs(-(x-a[0])*dy + (y-a[1])*dx)/length
-            half_width = (w0+(w1-w0)*u)/2
-            crest = np.minimum(half_width*0.8, primitive.parameters['minimum_ridge_width_mm']/2)
-            roof = np.clip(1 - np.maximum(0, v-crest)/(half_width-crest), 0, 1) * (1-0.18*u)
-        else:
-            center, radius = facet.data
-            q = np.zeros(inside.shape)
-            for k in range(6):
-                angle = math.pi/6+k*math.pi/3
-                q = np.maximum(q, ((x-center[0])*math.cos(angle)+(y-center[1])*math.sin(angle)) / (radius*math.sqrt(3)/2))
-            roof = 1 - np.clip(q, 0, 1)*0.55
-        value = np.where(inside, design.brightness_floor + (design.brightness_peak-design.brightness_floor)*roof, 0)
-        np.maximum(field[rs, cs], value, out=field[rs, cs])
-    return field

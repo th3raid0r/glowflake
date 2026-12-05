@@ -1,0 +1,179 @@
+{
+  "configuration": {
+    "design": {
+      "backing": {
+        "enabled": false,
+        "fill_holes": true,
+        "margin_mm": 0.0,
+        "min_relief_layers": 2,
+        "thickness_mm": 0.44,
+        "wrap_radius_mm": 2.0
+      },
+      "brightness_floor": 0.18,
+      "brightness_peak": 0.96,
+      "diameter_mm": 100.0,
+      "max_footprint_change_fraction": 0.06,
+      "max_footprint_displacement_mm": 0.6,
+      "max_height_mm": 3.0,
+      "max_levels": null,
+      "max_pixels": 16000000,
+      "max_relief_removed_fraction": 0.15,
+      "seed": 42
+    },
+    "material": {
+      "batch": "unspecified",
+      "calibration_status": "illustrative",
+      "color": "unspecified",
+      "curvature": 8.0,
+      "glow_saturation_mm": 3.0,
+      "id": "illustrative-log",
+      "manufacturer": "unspecified",
+      "model": "logarithmic",
+      "name": "Synthetic logarithmic comparison",
+      "print_settings": {
+        "solid_fill": true
+      },
+      "reference": {
+        "description": "Arbitrary values for software validation only"
+      },
+      "samples": []
+    },
+    "printer": {
+      "build_x_mm": 220.0,
+      "build_y_mm": 220.0,
+      "build_z_mm": 220.0,
+      "contour_tolerance_mm": 0.05,
+      "extrusion_width_mm": 0.45,
+      "first_layer_mm": 0.2,
+      "id": "ad5m-ruby-04",
+      "layer_height_mm": 0.12,
+      "min_branch_width_mm": 0.9,
+      "min_gap_mm": 0.45,
+      "min_structural_mm": 0.8,
+      "name": "Flashforge Adventurer 5M \u2014 user configured hardened/ruby nozzle",
+      "nozzle_mm": 0.4,
+      "raster_pitch_mm": 0.05,
+      "solid_fill": true
+    }
+  },
+  "configuration_sha256": "e2cffdf11bf89ca9c2a5b9521139361a06f24a49f8058e657a752b36f84dfd19",
+  "levels": [
+    {
+      "height_mm": 0.8,
+      "index": 1,
+      "layer_count": 6,
+      "predicted_brightness": 0.5197909273309047
+    },
+    {
+      "height_mm": 0.9199999999999999,
+      "index": 2,
+      "layer_count": 7,
+      "predicted_brightness": 0.5640479179719203
+    },
+    {
+      "height_mm": 1.04,
+      "index": 3,
+      "layer_count": 8,
+      "predicted_brightness": 0.6043800883189023
+    },
+    {
+      "height_mm": 1.16,
+      "index": 4,
+      "layer_count": 9,
+      "predicted_brightness": 0.6414272116687808
+    },
+    {
+      "height_mm": 1.28,
+      "index": 5,
+      "layer_count": 10,
+      "predicted_brightness": 0.6756843506823628
+    },
+    {
+      "height_mm": 1.4,
+      "index": 6,
+      "layer_count": 11,
+      "predicted_brightness": 0.707542456958971
+    },
+    {
+      "height_mm": 1.5199999999999998,
+      "index": 7,
+      "layer_count": 12,
+      "predicted_brightness": 0.73731566097361
+    },
+    {
+      "height_mm": 1.64,
+      "index": 8,
+      "layer_count": 13,
+      "predicted_brightness": 0.7652601676469765
+    },
+    {
+      "height_mm": 1.76,
+      "index": 9,
+      "layer_count": 14,
+      "predicted_brightness": 0.7915876773055807
+    },
+    {
+      "height_mm": 1.88,
+      "index": 10,
+      "layer_count": 15,
+      "predicted_brightness": 0.8164751316141194
+    },
+    {
+      "height_mm": 1.9999999999999998,
+      "index": 11,
+      "layer_count": 16,
+      "predicted_brightness": 0.8400719296231876
+    },
+    {
+      "height_mm": 2.12,
+      "index": 12,
+      "layer_count": 17,
+      "predicted_brightness": 0.8625053632490918
+    },
+    {
+      "height_mm": 2.24,
+      "index": 13,
+      "layer_count": 18,
+      "predicted_brightness": 0.8838847747111437
+    },
+    {
+      "height_mm": 2.3600000000000003,
+      "index": 14,
+      "layer_count": 19,
+      "predicted_brightness": 0.9043047803946105
+    },
+    {
+      "height_mm": 2.48,
+      "index": 15,
+      "layer_count": 20,
+      "predicted_brightness": 0.9238478019304825
+    },
+    {
+      "height_mm": 2.6,
+      "index": 16,
+      "layer_count": 21,
+      "predicted_brightness": 0.9425860758030306
+    },
+    {
+      "height_mm": 2.72,
+      "index": 17,
+      "layer_count": 22,
+      "predicted_brightness": 0.960583265324234
+    }
+  ],
+  "metadata_sha256": "26ac512d93ff21b0bd6f0fa729507d4afe2e0e87e81faeb3baf4da27024c6dd7",
+  "print_settings": {
+    "extrusion_width_mm": 0.45,
+    "first_layer_mm": 0.2,
+    "layer_height_mm": 0.12,
+    "orientation": "flat back on bed at Z=0",
+    "solid_fill": true,
+    "units": "mm"
+  },
+  "schema": "glowflake.vector/2",
+  "svg_sha256": "853da16092e1b1740650bb77e9fdcb0d73cdf97739b1cdf29055123dd68b3d84",
+  "warnings": [
+    "Confirm feature sizes and printability in a slicer before printing.",
+    "Material brightness predictions are illustrative, not measured."
+  ]
+}

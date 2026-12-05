@@ -1,4 +1,4 @@
-"""Synthetic contour-backend experiment, NOT a production STL implementation.
+"""Historical synthetic contour-backend experiment, NOT an SVG-to-STL benchmark.
 
 Run from the project root (no optional dependency required for CDT):
     .venv/bin/python -B scripts/benchmark_mesh_backends.py --repeats 5
@@ -8,7 +8,7 @@ Optional comparison, without changing .venv or runtime dependency declarations:
         --target /tmp/glowflake-mesh-benchmark manifold3d==3.5.4
     PYTHONPATH=/tmp/glowflake-mesh-benchmark .venv/bin/python -B \
         scripts/benchmark_mesh_backends.py --require-manifold --repeats 7 \
-        --output examples/mesh-backends-benchmark.json
+        --output runs/mesh-backends-benchmark.json
 
 Installation needs separately approved network access. No installation is performed
 by this script. --output is optional; otherwise no files are written. Inputs are
@@ -34,7 +34,7 @@ from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
-import scipy
+
 import shapely
 from shapely.geometry import LineString, MultiPolygon, Polygon, box
 from shapely.geometry.polygon import orient
@@ -541,7 +541,7 @@ def main():
         'created_utc': datetime.now(UTC).isoformat(),
         'environment': {
             'python': sys.version, 'platform': platform.platform(), 'machine': platform.machine(),
-            'logical_cpus': os.cpu_count(), 'numpy': np.__version__, 'scipy': scipy.__version__,
+            'logical_cpus': os.cpu_count(), 'numpy': np.__version__,
             'shapely': shapely.__version__, 'geos': shapely.geos_version_string,
             'manifold3d': manifold_version,
             'thread_environment': {k: os.environ.get(k) for k in

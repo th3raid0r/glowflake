@@ -1,5 +1,7 @@
 # Glow snowflake CLI — proposed design
 
+> **Historical record — raster workflow.** Commands, scripts, dependencies and results below describe the earlier GIF implementation, not the current SVG workflow. See the [README](../README.md) for current instructions.
+
 Status: original planning draft, 7 November 2026. This records the intended design, requirements, and proposed defaults. **Implementation update:** v0.2.0 implements the separate saved-GIF-to-STL stage with a shared exact contour arrangement, conforming terrace triangulation, and binary STL readback certification. See [STL validation](stl-validation.md) for the backend comparison, benchmarks, and remaining slicer/print validation. Optional contour approximation and calibration coupons are not implemented.
 
 ## Goal and fixed requirements

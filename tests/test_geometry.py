@@ -5,8 +5,7 @@ from shapely import affinity
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 from glowflake.backing import footprint
-from glowflake.manufacturing import clean_footprint, components, opening
-from glowflake.primitives import make_grid, mask_for, snowflake
+from glowflake.primitives import snowflake
 from glowflake.profiles import Backing, Design, Printer
 
 
@@ -45,40 +44,6 @@ class GeometryTests(unittest.TestCase):
         self.assertGreater(wrapped.area,raw.area)
         np.testing.assert_allclose(wrapped.bounds,u.bounds,atol=.05)
         np.testing.assert_allclose(margin.bounds,[-1,-1,7,11],atol=.05)
-
-    def test_narrow_neck_and_islands_rejected(self):
-        mask = np.zeros((100,100),bool)
-        mask[10:40,10:40] = True
-        mask[60:90,60:90] = True
-        with self.assertRaisesRegex(ValueError,'islands'):
-            clean_footprint(mask,.9,self.p,self.d,'test')
-        mask[25:75,25:28] = True
-        mask[73:76,25:75] = True
-        self.assertEqual(components(mask),1)
-        with self.assertRaises(ValueError):
-            clean_footprint(mask,.9,self.p,self.d,'test')
-
-    def test_small_tip_removed_and_opening_is_nested(self):
-        mask = np.zeros((100,100),bool)
-        mask[20:80,20:80] = True
-        mask[18:20,49:51] = True
-        cleaned, report = clean_footprint(mask,.9,self.p,self.d,'test')
-        self.assertFalse(cleaned[18,49])
-        self.assertGreater(report['changed_pixels'],0)
-        upper = np.zeros_like(mask)
-        upper[30:70,30:70] = True
-        self.assertFalse(np.any(opening(upper,.45,.1) & ~opening(mask,.45,.1)))
-
-    def test_grid_physical_scale_and_resource_guard(self):
-        polygon = box(-10,-10,10,10)
-        grid = make_grid(polygon,self.p,self.d)
-        meta = grid.metadata()
-        self.assertAlmostEqual(meta['origin_mm'][0]+.5*grid.pitch,grid.x[0])
-        self.assertAlmostEqual(meta['origin_mm'][1]-.5*grid.pitch,grid.y[0])
-        mask = mask_for(polygon,grid)
-        self.assertTrue(mask[len(grid.y)//2,len(grid.x)//2])
-        with self.assertRaisesRegex(ValueError,'max_pixels'):
-            make_grid(polygon,self.p,replace(self.d,max_pixels=100))
 
 
 if __name__ == '__main__':

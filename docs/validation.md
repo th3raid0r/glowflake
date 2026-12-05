@@ -1,5 +1,7 @@
 # First implementation validation
 
+> **Historical record — raster workflow.** Commands, scripts, dependencies and results below describe the earlier GIF implementation, not the current SVG workflow. See the [README](../README.md) for current instructions.
+
 This is the historical v0.1 preview validation record. For the v0.2 STL implementation, current export benchmarks, and the archived seed-93 topology finding, see [STL validation](stl-validation.md).
 
 7 November 2026. Python 3.12.14; NumPy 2.3.5; Pillow 13.0.0; SciPy 1.17.0; Shapely 2.2.0. Results are from this execution host, not a workstation performance guarantee.

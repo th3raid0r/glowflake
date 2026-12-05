@@ -124,11 +124,20 @@ class Design:
     max_footprint_change_fraction: float = 0.06
     max_footprint_displacement_mm: float = 0.60
     max_relief_removed_fraction: float = 0.15
-    max_pixels: int = 16_000_000
+    max_pixels: int = 16_000_000  # Retained for saved vector/2 profile compatibility; no raster is allocated.
     backing: Backing = field(default_factory=Backing)
+    branch_pairs: int | None = None
+    secondary_branches: bool | None = None
+    terminal_plates: bool | None = None
 
     def __post_init__(self):
         integer(self.seed, 'seed')
+        if self.branch_pairs is not None and (type(self.branch_pairs) is not int or not 1 <= self.branch_pairs <= 8):
+            raise ValueError('branch_pairs must be an integer from 1 to 8')
+        for name in ('secondary_branches', 'terminal_plates'):
+            value = getattr(self, name)
+            if value is not None and type(value) is not bool:
+                raise ValueError(f'{name} must be boolean')
         for name in ('diameter_mm', 'max_height_mm', 'max_footprint_displacement_mm'):
             number(getattr(self, name), name)
         for name in ('brightness_floor', 'brightness_peak', 'max_footprint_change_fraction', 'max_relief_removed_fraction'):
@@ -140,8 +149,7 @@ class Design:
         integer(self.max_pixels, 'max_pixels', 1)
         if self.max_levels is not None:
             integer(self.max_levels, 'max_levels', 1)
-            if self.max_levels > 255:
-                raise ValueError("max_levels must be <= 255")
+
 
 
 def from_dict(cls, data):
@@ -165,4 +173,9 @@ def read_profile(path, cls):
 
 
 def config_dict(printer, material, design):
-    return {"printer": asdict(printer), "material": asdict(material), "design": asdict(design)}
+    saved_design = asdict(design)
+    # Unset motif controls must not change legacy configuration checksums.
+    for name in ('branch_pairs', 'secondary_branches', 'terminal_plates'):
+        if saved_design[name] is None:
+            del saved_design[name]
+    return {"printer": asdict(printer), "material": asdict(material), "design": saved_design}

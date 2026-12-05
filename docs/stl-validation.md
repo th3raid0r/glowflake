@@ -1,5 +1,7 @@
 # STL implementation and validation
 
+> **Historical record — raster workflow.** Commands, scripts, dependencies and results below describe the earlier GIF implementation, not the current SVG workflow. See the [README](../README.md) for current instructions.
+
 7 November 2026; Glowflake 0.2.0. STL generation is implemented as a separate, GIF-first command. Slicer inspection and physical print validation have **not** been performed.
 
 ## Architecture and backend decision

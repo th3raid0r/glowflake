@@ -1,6 +1,2 @@
-# STL implementation/validation stack on Python 3.14.8 (GEOS 3.14.1).
-# The older archived preview-generation stack is in requirements-tested.txt.
-numpy==2.5.4
-Pillow==13.0.0
-scipy==1.18.1
-shapely==2.2.0
+# Preview and meshing now use the same vector stack.
+-r requirements-tested.txt
