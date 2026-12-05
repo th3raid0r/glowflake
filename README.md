@@ -4,28 +4,27 @@ Glowflake generates a physically scaled snowflake relief in two steps: **preview
 
 ## Try the saved example
 
-From the repository root, with Python 3.11 or newer:
+From the repository root, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-
-glowflake inspect examples/vector-seed-42
-glowflake mesh --relief examples/vector-seed-42/relief.svg --output runs/vector-example.stl
+uv sync --locked
+uv run --locked glowflake inspect examples/vector-seed-42
+uv run --locked glowflake mesh --relief examples/vector-seed-42/relief.svg --output runs/vector-example.stl
 ```
+
+`uv sync --locked` installs Glowflake and its locked dependencies into `.venv` and removes packages no longer needed. No activation is required. The checkout defaults to Python 3.13; the project supports Python 3.11 and newer. To choose a different interpreter, use `uv sync --locked --python /path/to/python`.
 
 Open [the seed-42 SVG](examples/vector-seed-42/relief.svg) in a browser. Each path tagged `data-layer-count="6"`, for example, encloses material **at least six printer layers high**. Higher regions nest inside lower ones; holes and separate upper islands are allowed. Outside the footprint there is no material. The grayscale is for display: the companion JSON maps layer counts to heights and predicted brightness.
 
 ## Explore designs on the desktop
 
-From the repository root, using the `.venv` set up above (no activation needed):
+From the repository root:
 
 ```bash
-.venv/bin/python -m glowflake ui --filament profiles/illustrative-log.toml
+uv run --locked glowflake ui --filament profiles/illustrative-log.toml
 ```
 
-Omit `--filament` to pick a filament TOML in the window. The shorter `glowflake ui` command uses the launcher installed into `.venv/bin` and requires that directory on your `PATH`. The window uses Python’s Tkinter: no web server or extra pip dependency. It needs a graphical session and a Python installation with Tk support (on Debian/Ubuntu, `python3-tk`). The other commands do not need Tk.
+Omit `--filament` to pick a filament TOML in the window. The window uses Python’s Tkinter: no web server or extra Python package is needed. It needs a graphical session and a Python installation with working Tk support (on Debian/Ubuntu, `python3-tk` for the system interpreter). If using a different interpreter, pass the same `--python /path/to/python` to `uv run`. The other commands do not need Tk.
 
 Click **Random seed** to try another motif without changing your other settings. To refine one, override the branch pairs, secondary twigs or tip plates, or change the diameter, height limit, number of levels and brightness range. **Seeded** leaves that choice to the generator. Press **Preview** or **Enter** to apply edits. The preview shows the generated terraces: black is empty and lighter material is taller, not necessarily brighter. Nothing is written while browsing.
 
@@ -36,12 +35,12 @@ To explore with other print or backing settings, pass `--printer` and/or `--desi
 ## Generate a relief
 
 ```bash
-glowflake preview snowflake --seed 42 --diameter-mm 100 \
+uv run --locked glowflake preview snowflake --seed 42 --diameter-mm 100 \
   --filament profiles/illustrative-log.toml --printer profiles/ad5m-ruby-04.toml \
   --output runs/my-vector-flake
 
-glowflake inspect runs/my-vector-flake/relief.svg
-glowflake mesh --relief runs/my-vector-flake --output runs/my-vector-flake/snowflake.stl
+uv run --locked glowflake inspect runs/my-vector-flake/relief.svg
+uv run --locked glowflake mesh --relief runs/my-vector-flake --output runs/my-vector-flake/snowflake.stl
 ```
 
 SVG is the only supported intermediate; no format flag is needed. Existing SVG/JSON pairs still work. GIF inputs are no longer accepted: regenerate them from the original seed and profiles. Both `inspect` and `mesh --relief` accept the SVG or its directory and use the sibling JSON by default. These commands read Glowflake-generated pairs, not arbitrary SVG illustrations. Keep the two files together and unedited. Choose a **new directory** for each preview and unused filenames for the STL and its `.stl.json` report. `--json` provides machine-readable output on all three commands.
@@ -59,10 +58,12 @@ Import the STL in **millimeters**, flat at Z=0. Use solid fill and the recorded 
 ## Validate and reproduce
 
 ```bash
-python -m unittest discover -s tests -v
-python scripts/validate_examples.py --output runs/vector-validation
+make ci
+make validate-examples OUTPUT=runs/vector-validation
 ```
 
-The script inspects and exports the shipped SVG, generates a fresh default preview, and inspects and exports that directory. It checks the installed reports, file hashes and height tables. Use a new output directory each time; it does not update the shipped example.
+`make init` and `make deps-sync` both sync from `uv.lock`. Use `make reinit` if `.venv` needs to be rebuilt and `make help` for commands to add, remove, or deliberately upgrade dependencies. To use a non-default interpreter for Make targets, set `UV_PYTHON` to its path.
+
+The validation script inspects and exports the shipped SVG, generates a fresh default preview, and inspects and exports that directory. It checks the installed reports, file hashes and height tables. Use a new output directory each time; it does not update the shipped example.
 
 The [original design plan](docs/design-plan.md), [preview validation](docs/validation.md), and [STL validation and backend comparison](docs/stl-validation.md) are historical records. Raster previews, the overview image and benchmark reports under `examples/` are archives, not current inputs or performance claims. To revisit an old design, generate a new SVG from its seed and profiles rather than converting its image.

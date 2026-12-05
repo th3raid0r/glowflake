@@ -1,4 +1,0 @@
-# Runtime stack used to validate the SVG preview and STL export.
-numpy==2.5.4
-scipy==1.18.1
-shapely==2.2.0

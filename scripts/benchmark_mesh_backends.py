@@ -4,7 +4,7 @@ Run from the project root (no optional dependency required for CDT):
     .venv/bin/python -B scripts/benchmark_mesh_backends.py --repeats 5
 
 Optional comparison, without changing .venv or runtime dependency declarations:
-    .venv/bin/python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+    uv pip install --python .venv/bin/python --no-cache --no-deps --only-binary=:all: \
         --target /tmp/glowflake-mesh-benchmark manifold3d==3.5.4
     PYTHONPATH=/tmp/glowflake-mesh-benchmark .venv/bin/python -B \
         scripts/benchmark_mesh_backends.py --require-manifold --repeats 7 \

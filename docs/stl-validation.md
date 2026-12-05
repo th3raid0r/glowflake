@@ -87,7 +87,7 @@ python scripts/validate_mesh_examples.py --output runs/mesh-validation --timeout
 
 The directory must be new. The script requires five archived successes, the precise legacy seed-93 rejection without installed artifacts, and a newly generated seed-93 success. It verifies all source hashes remain unchanged. Full STL files, sidecars, logs, and the fresh GIF stay under the output directory; only the compact summary is included in the repository.
 
-The completed run used Python 3.14.8, NumPy 2.5.4, Pillow 13.0.0, SciPy 1.18.1, Shapely 2.2.0, and GEOS 3.14.1. See [`requirements-mesh-tested.txt`](../requirements-mesh-tested.txt). Times include fresh process startup, input checks, construction, both validation passes, binary readback, and report verification; they exclude fresh-preview generation. RSS is the peak for each separate process. These are execution-host measurements, not workstation guarantees.
+The completed run used Python 3.14.8, NumPy 2.5.4, Pillow 13.0.0, SciPy 1.18.1, Shapely 2.2.0, and GEOS 3.14.1. Times include fresh process startup, input checks, construction, both validation passes, binary readback, and report verification; they exclude fresh-preview generation. RSS is the peak for each separate process. These are execution-host measurements, not workstation guarantees.
 
 | Case | Pitch, mm | Triangles | Seconds | Peak RSS, MiB | STL, MiB |
 | --- | ---: | ---: | ---: | ---: | ---: |

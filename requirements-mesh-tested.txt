@@ -1,2 +1,0 @@
-# Preview and meshing now use the same vector stack.
--r requirements-tested.txt
